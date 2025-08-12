@@ -1,38 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <title>Order Summary</title>
     <link rel="stylesheet" href="style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-  <body>
+</head>
+
+<body>
     <header>
-      <h1>Order Summary</h1>
-      <nav>
-        <a href="home.html">Home</a>
-        <a href="cart.html">Cart</a>
-      </nav>
+        <h1>Order Summary</h1>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="cart.html">Cart</a>
+        </nav>
     </header>
 
     <main>
-      <div id="order-summary" class="products"></div>
-      <h3 id="order-total"></h3>
+        <div id="order-summary" class="products"></div>
+        <h3 id="order-total"></h3>
 
-      <button class="place-order-btn" onclick="finishOrder()">
+        <button class="place-order-btn" onclick="finishOrder()">
         ✅ Place Final Order
       </button>
     </main>
 
     <script src="script.js"></script>
     <script>
-      loadOrderSummary();
+        loadOrderSummary();
 
-      function finishOrder() {
-        alert("🎉 Your order has been placed successfully!");
-        localStorage.removeItem("order");
-        window.location.href = "home.html";
-      }
+        function finishOrder() {
+            alert("🎉 Your order has been placed successfully!");
+            localStorage.removeItem("order");
+            window.location.href = "home.html";
+        }
     </script>
-  </body>
+</body>
+
 </html>

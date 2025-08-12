@@ -1,21 +1,20 @@
 const products = [
-    { id: 1, name: "T-Shirt", price: 399, image: "T-shirt.jpg" },
-    { id: 2, name: "Running Shoes", price: 1299, image: "sports-shoe.jpg" },
-    { id: 3, name: "Cap", price: 199, image: "cap.jpg" },
-    { id: 4, name: "Jeans", price: 899, image: "jean.jpg" },
-    { id: 5, name: "Wrist Watch", price: 1499, image: "wrist watch.jpg" },
-    { id: 6, name: "Sunglasses", price: 699, image: "sun glass.jpg" },
-    { id: 7, name: "Backpack", price: 999, image: "Back pack.jpg" },
-    { id: 8, name: "Formal Shirt", price: 499, image: "formal shirt.jpg" },
-    { id: 9, name: "Wallet", price: 299, image: "wallet.jpg" },
-    { id: 10, name: "Headphones", price: 1099, image: "hearset.jpg" },
-    { id: 11, name: "Sports Jacket", price: 1699, image: "jacket.jpg" },
-    { id: 12, name: "Sneakers", price: 1199, image: "sneakers.jpg" },
-    { id: 13, name: "Smart Watch", price: 799, image: "smart watch.jpg" },
-    { id: 14, name: "Power Bank", price: 899, image: "power bank.jpg" },
-    { id: 15, name: "Bluetooth Speaker", price: 1299, image: "bluetooth.jpg" },
+    { id: 1, name: "T-Shirt", price: 399, image: "demo1.jpg" },
+    { id: 2, name: "Running Shoes", price: 1299, image: "demo2.jpg" },
+    { id: 3, name: "Cap", price: 199, image: "demo3.jpg" },
+    { id: 4, name: "Jeans", price: 899, image: "demo4.jpg" },
+    { id: 5, name: "Wrist Watch", price: 1499, image: "ww.jpg" },
+    { id: 6, name: "Sunglasses", price: 699, image: "sun.jpg" },
+    { id: 7, name: "Backpack", price: 999, image: "demo6.jpg" },
+    { id: 8, name: "Formal Shirt", price: 499, image: "demo7.jpg" },
+    { id: 9, name: "Wallet", price: 299, image: "demo8.jpg" },
+    { id: 10, name: "Headphones", price: 1099, image: "demo9.jpg" },
+    { id: 11, name: "Sports Jacket", price: 1699, image: "demo10.jpg" },
+    { id: 12, name: "Sneakers", price: 1199, image: "demo11.jpg" },
+    { id: 13, name: "Smart Band", price: 799, image: "demo12.jpg" },
+    { id: 14, name: "Power Bank", price: 899, image: "demo13.jpg" },
+    { id: 15, name: "Bluetooth Speaker", price: 1299, image: "bb.jpg" },
 ];
-
 
 function register() {
     const name = document.getElementById("regName").value.trim();
@@ -23,46 +22,49 @@ function register() {
     const password = document.getElementById("regPassword").value;
 
     if (!name || !email || !password) {
-        alert("Please fill in all fields.");
+        alert("❌ Please fill in all fields.");
         return;
     }
 
-
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const userExists = users.some((user) => user.email === email);
-
-    if (userExists) {
-        alert("User with this email already exists.");
-        return;
-    }
-
-
-    users.push({ name, email, password });
-    localStorage.setItem("users", JSON.stringify(users));
-
-    alert("Registration successful! Please login.");
-    window.location.href = "login.html";
+    fetch("http://localhost/new/backend/register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password }),
+        })
+        .then((res) => {
+            if (!res.ok) throw new Error("Network response was not ok");
+            return res.json();
+        })
+        .then((data) => {
+            console.log("Server response:", data); // ✅ View actual error from PHP
+            alert(data.message);
+            if (data.success) window.location.href = "login.html";
+        })
+        .catch((err) => {
+            console.error("❌ Registration error:", err);
+            alert("❌ Registration failed. See console.");
+        });
 }
-
 
 function login() {
     const name = document.getElementById("loginName").value.trim();
     const password = document.getElementById("loginPassword").value;
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const matchedUser = users.find(
-        (user) => user.name === name && user.password === password
-    );
-
-    if (matchedUser) {
-        localStorage.setItem("currentUser", JSON.stringify(matchedUser));
-        alert(` Welcome, ${matchedUser.name}!`);
-        window.location.href = "home.html";
-    } else {
-        alert("❌ Invalid name or password.");
-    }
+    fetch("http://localhost/new/backend/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, password }),
+        })
+        .then((res) => res.json())
+        .then((data) => {
+            alert(data.message);
+            if (data.success) {
+                localStorage.setItem("currentUser", data.user);
+                window.location.href = "home.html";
+            }
+        })
+        .catch(() => alert("❌ Login failed."));
 }
-
 // ------------------ Load Products ------------------
 function loadProducts() {
     const container = document.getElementById("product-list");
@@ -93,7 +95,8 @@ function addToCart(id) {
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
-    alert(`${product.name} added to cart`);
+    alert($ { product.name }
+        added to cart);
 }
 
 // ------------------ Load Cart ------------------
@@ -127,7 +130,7 @@ function loadCart() {
         cartContainer.appendChild(card);
     });
 
-    totalDisplay.textContent = `Grand Total: ₹${total}`;
+    totalDisplay.textContent = Grand Total: ₹$ { total };
 }
 
 // ------------------ Place Order ------------------
@@ -173,5 +176,5 @@ function loadOrderSummary() {
         summary.appendChild(card);
     });
 
-    totalDisplay.textContent = `Total Bill: ₹${total}`;
+    totalDisplay.textContent = Total Bill: ₹$ { total };
 }
